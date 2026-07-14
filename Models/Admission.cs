@@ -1,9 +1,11 @@
 using System;
+using System.ComponentModel.DataAnnotations;
 
 namespace CogMediHospitalManagementSystem.Models
 {
     public class Admission
     {
+        [Key]
         public string AdmissionId { get; set; } = string.Empty;
         public string PatientId { get; set; } = string.Empty;
         public DateTime AdmissionDate { get; set; } = DateTime.Now;

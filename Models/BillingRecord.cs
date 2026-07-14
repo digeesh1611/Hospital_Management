@@ -1,9 +1,12 @@
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using System;
+using System.ComponentModel.DataAnnotations;
 
 namespace CogMediHospitalManagementSystem.Models
 {
     public class BillingRecord
     {
+        [Key]
         public string BillingRecordId { get; set; } = string.Empty;
         public string PatientId { get; set; } = string.Empty;
         public decimal ConsultationFee { get; set; }

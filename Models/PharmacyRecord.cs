@@ -1,9 +1,11 @@
 using System;
+using System.ComponentModel.DataAnnotations;
 
 namespace CogMediHospitalManagementSystem.Models
 {
     public class PharmacyRecord
     {
+        [Key]
         public string PharmacyRecordId { get; set; } = string.Empty;
         public string PatientId { get; set; } = string.Empty;
         public string TreatmentPlanId { get; set; } = string.Empty; // Reference to Doctor's prescription

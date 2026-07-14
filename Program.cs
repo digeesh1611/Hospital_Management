@@ -1,5 +1,8 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using CogMediHospitalManagementSystem.Services;
+using Microsoft.EntityFrameworkCore;
+using CogMediHospitalManagementSystem.Data;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,6 +11,9 @@ builder.Services.AddControllersWithViews();
 
 // Register the In-Memory Central Hospital Service as a Singleton
 builder.Services.AddSingleton<HospitalService>();
+
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 // Configure Cookie-based Authentication for Role-Based Access Control (RBAC)
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)

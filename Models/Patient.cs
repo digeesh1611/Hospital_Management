@@ -1,9 +1,11 @@
 using System;
+using System.ComponentModel.DataAnnotations;
 
 namespace CogMediHospitalManagementSystem.Models
 {
     public class Patient
     {
+        [Key]
         public string PatientId { get; set; } = string.Empty; // e.g., "P000248"
         public string Name { get; set; } = string.Empty;
         public int Age { get; set; }

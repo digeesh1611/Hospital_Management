@@ -1,9 +1,11 @@
 using System;
+using System.ComponentModel.DataAnnotations;
 
 namespace CogMediHospitalManagementSystem.Models
 {
     public class LabOrder
     {
+        [Key]
         public string LabOrderId { get; set; } = string.Empty;
         public string PatientId { get; set; } = string.Empty;
         public string TestName { get; set; } = string.Empty; // CBC Test, X-Ray, MRI, etc.
