@@ -114,6 +114,24 @@
     </nav>
     
     <!-- Sidebar Footer -->
+    <!-- Role switcher (visible above Sign Out) - only for admin/superuser -->
+    @if (User.IsInRole("admin") || User.IsInRole("superuser"))
+    {
+        <div class="sidebar-role-switch">
+            <details class="role-switch" role="group">
+                <summary aria-haspopup="true"><i data-lucide="users"></i> <span>Role</span></summary>
+                <div class="role-list">
+                    <a href="/account/login?role=admin">Admin</a>
+                    <a href="/account/login?role=doctor">Doctor</a>
+                    <a href="/account/login?role=receptionist">Receptionist</a>
+                    <a href="/account/login?role=laboratory">Lab</a>
+                    <a href="/account/login?role=pharmacist">Pharmacist</a>
+                    <a href="/account/login?role=billing%20discharge">Billing</a>
+                </div>
+            </details>
+        </div>
+    }
+
     <div class="sidebar-footer">
         <a href="/auth/logout" class="logout-btn">
             <i data-lucide="log-out"></i>

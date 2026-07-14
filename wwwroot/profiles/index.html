@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CogMedi - Role Profiles</title>
+  <link rel="stylesheet" href="/profiles/profile.css">
+</head>
+<body>
+  <input type="checkbox" id="roleCheckbox">
+  <label for="roleCheckbox" class="role-toggle">Role</label>
+  <div class="role-panel">
+    <header>
+      <div class="avatar">U</div>
+      <div>
+        <div style="font-weight:700">Guest</div>
+        <div class="small muted">Visitor</div>
+      </div>
+    </header>
+    <nav class="sidebar-links">
+      <a href="/admin/dashboard">Admin Dashboard</a>
+      <a href="/doctor/dashboard">Doctor Dashboard</a>
+      <a href="/receptionist/dashboard">Receptionist Dashboard</a>
+      <a href="/lab/dashboard">Lab Dashboard</a>
+      <a href="/pharmacy/dashboard">Pharmacy Dashboard</a>
+      <a href="/billing/dashboard">Billing Dashboard</a>
+    </nav>
+
+    <div class="section-title">Switch Role</div>
+    <div class="role-list">
+      <a href="/account/login?role=admin">Admin (Login)</a>
+      <a href="/account/login?role=doctor">Doctor (Login)</a>
+      <a href="/account/login?role=receptionist">Receptionist (Login)</a>
+      <a href="/account/login?role=lab">Lab (Login)</a>
+      <a href="/account/login?role=pharmacist">Pharmacist (Login)</a>
+      <a href="/account/login?role=billing">Billing (Login)</a>
+    </div>
+
+    <a class="signout" href="/account/logout">Sign out</a>
+  </div>
+  <div class="overlay"></div>
+  <div class="container main-area">
+    <h1 style="margin:0 0 12px">CogMedi — Role Profiles (Static)</h1>
+    <p class="small">Small separated HTML/CSS profile pages for each role. Click a role to open its profile.</p>
+    <div class="nav" style="margin-top:18px">
+      <a href="admin-profile.html">Admin</a>
+      <a href="doctor-profile.html">Doctor</a>
+      <a href="receptionist-profile.html">Receptionist</a>
+      <a href="lab-profile.html">Lab</a>
+      <a href="pharmacist-profile.html">Pharmacist</a>
+      <a href="billing-profile.html">Billing</a>
+    </div>
+    <div style="margin-top:18px" class="card">
+      <p class="small">Open any file in the /wwwroot/profiles folder in your browser or run the web app and navigate to /profiles/index.html to preview.</p>
+    </div>
+  </div>
+</body>
+</html>

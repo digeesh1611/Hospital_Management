@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Doctor Profile - CogMedi</title>
+  <link rel="stylesheet" href="/profiles/profile.css">
+</head>
+<body>
+  <input type="checkbox" id="roleCheckbox">
+  <label for="roleCheckbox" class="role-toggle">Role</label>
+  <div class="role-panel">
+    <header>
+      <div class="avatar">DR</div>
+      <div>
+        <div style="font-weight:700">Dr. Priya Sharma</div>
+        <div class="small muted">General Surgeon</div>
+      </div>
+    </header>
+    <nav class="sidebar-links">
+      <a href="/admin/dashboard">Admin Dashboard</a>
+      <a href="/doctor/dashboard">Doctor Dashboard</a>
+      <a href="/receptionist/dashboard">Receptionist Dashboard</a>
+      <a href="/lab/dashboard">Lab Dashboard</a>
+      <a href="/pharmacy/dashboard">Pharmacy Dashboard</a>
+      <a href="/billing/dashboard">Billing Dashboard</a>
+    </nav>
+
+    <div class="section-title">Switch Role</div>
+    <div class="role-list">
+      <a href="/account/login?role=admin">Admin (Login)</a>
+      <a href="/account/login?role=doctor">Doctor (Login)</a>
+      <a href="/account/login?role=receptionist">Receptionist (Login)</a>
+      <a href="/account/login?role=lab">Lab (Login)</a>
+      <a href="/account/login?role=pharmacist">Pharmacist (Login)</a>
+      <a href="/account/login?role=billing">Billing (Login)</a>
+    </div>
+
+    <a class="signout" href="/account/logout">Sign out</a>
+  </div>
+  <div class="overlay"></div>
+  <div class="container main-area">
+    <nav class="nav">
+      <a href="index.html">Profiles</a>
+      <a class="active">Doctor</a>
+    </nav>
+
+    <div class="profile-grid">
+      <aside class="card">
+        <div class="profile-header">
+          <div class="avatar">DR</div>
+          <div class="meta">
+            <h2>Dr. Priya Sharma</h2>
+            <div class="muted">General Surgeon</div>
+            <div class="small" style="margin-top:6px">pri.sharma@cogmedi.local</div>
+          </div>
+        </div>
+
+        <div class="info-list">
+          <div class="info-item"><div class="small">On Duty</div><div class="muted">Wed, 09:00 - 17:00</div></div>
+          <div class="info-item"><div class="small">Patients Today</div><div class="muted">16</div></div>
+          <div class="info-item"><div class="small">Avg Consultation</div><div class="muted">18 min</div></div>
+        </div>
+
+        <div style="margin-top:12px"><a class="edit-btn" href="#">View Schedule</a></div>
+      </aside>
+
+      <main>
+        <div class="card">
+          <div class="section-title">Active Patient Timeline</div>
+          <div class="timeline">
+            <div class="entry"><div class="small">P000102</div><div>Initial consult: suspected appendicitis. Ordered CBC, Ultrasound.</div></div>
+            <div class="entry"><div class="small">P000103</div><div>Follow-up: prescription updated, advised imaging.</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <div class="section-title">Quick Prescribe</div>
+          <div class="small">Use tokenized input in production; this static page shows how the UI groups meds.</div>
+          <div style="margin-top:10px" class="info-list">
+            <div class="info-item"><div>Amoxicillin 500mg</div><div class="muted">x14</div></div>
+            <div class="info-item"><div>Omeprazole 20mg</div><div class="muted">x10</div></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  <script src="/profiles/role-panel.js"></script>
+  </div>
+</body>
+</html>

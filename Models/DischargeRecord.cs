@@ -1,10 +1,12 @@
 using System;
+using System.ComponentModel.DataAnnotations;
 
 namespace CogMediHospitalManagementSystem.Models
 {
     public class DischargeRecord
     {
-        public string DischargeRecordId { get; set; } = string.Empty;
+        [Key]
+        public string DischargeRecordId { get; set; } = Guid.NewGuid().ToString();
         public string PatientId { get; set; } = string.Empty;
         public DateTime AdmissionDate { get; set; }
         public DateTime DischargeDate { get; set; } = DateTime.Now;

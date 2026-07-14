@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lab Technician Profile - CogMedi</title>
+  <link rel="stylesheet" href="/profiles/profile.css">
+</head>
+<body>
+  <input type="checkbox" id="roleCheckbox">
+  <label for="roleCheckbox" class="role-toggle">Role</label>
+  <div class="role-panel">
+    <header>
+      <div class="avatar">L</div>
+      <div>
+        <div style="font-weight:700">Samuel Lee</div>
+        <div class="small muted">Lab Technician</div>
+      </div>
+    </header>
+    <nav class="sidebar-links">
+      <a href="/admin/dashboard">Admin Dashboard</a>
+      <a href="/doctor/dashboard">Doctor Dashboard</a>
+      <a href="/receptionist/dashboard">Receptionist Dashboard</a>
+      <a href="/lab/dashboard">Lab Dashboard</a>
+      <a href="/pharmacy/dashboard">Pharmacy Dashboard</a>
+      <a href="/billing/dashboard">Billing Dashboard</a>
+    </nav>
+
+    <div class="section-title">Switch Role</div>
+    <div class="role-list">
+      <a href="/account/login?role=admin">Admin (Login)</a>
+      <a href="/account/login?role=doctor">Doctor (Login)</a>
+      <a href="/account/login?role=receptionist">Receptionist (Login)</a>
+      <a href="/account/login?role=lab">Lab (Login)</a>
+      <a href="/account/login?role=pharmacist">Pharmacist (Login)</a>
+      <a href="/account/login?role=billing">Billing (Login)</a>
+    </div>
+
+    <a class="signout" href="/account/logout">Sign out</a>
+  </div>
+  <div class="overlay"></div>
+  <div class="container main-area">
+    <nav class="nav">
+      <a href="index.html">Profiles</a>
+      <a class="active">Lab</a>
+    </nav>
+
+    <div class="profile-grid">
+      <aside class="card">
+        <div class="profile-header">
+          <div class="avatar">L</div>
+          <div class="meta">
+            <h2>Samuel Lee</h2>
+            <div class="muted">Lab Technician</div>
+            <div class="small" style="margin-top:6px">sam.lee@cogmedi.local</div>
+          </div>
+        </div>
+
+        <div class="info-list">
+          <div class="info-item"><div class="small">Station</div><div class="muted">Pathology A</div></div>
+          <div class="info-item"><div class="small">Pending Orders</div><div class="muted">5</div></div>
+          <div class="info-item"><div class="small">Today Completed</div><div class="muted">22</div></div>
+        </div>
+
+        <div style="margin-top:12px"><a class="edit-btn" href="#">Open Lab Queue</a></div>
+      </aside>
+
+      <main>
+        <div class="card">
+          <div class="section-title">Pending Lab Orders</div>
+          <div class="timeline">
+            <div class="entry"><div class="small">Order #L-2026-112</div><div>Sample: CBC for P000102</div></div>
+            <div class="entry"><div class="small">Order #L-2026-113</div><div>Sample: X-Ray Chest for P000109</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <div class="section-title">Upload Result</div>
+          <div class="small">File upload widget and quick result tagging would be here. This static page demonstrates result entries visually.</div>
+        </div>
+      </main>
+    </div>
+  <script src="/profiles/role-panel.js"></script>
+  </div>
+</body>
+</html>

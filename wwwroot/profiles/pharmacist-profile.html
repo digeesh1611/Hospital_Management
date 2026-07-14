@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pharmacist Profile - CogMedi</title>
+  <link rel="stylesheet" href="/profiles/profile.css">
+</head>
+<body>
+  <input type="checkbox" id="roleCheckbox">
+  <label for="roleCheckbox" class="role-toggle">Role</label>
+  <div class="role-panel">
+    <header>
+      <div class="avatar">P</div>
+      <div>
+        <div style="font-weight:700">Naomi Reyes</div>
+        <div class="small muted">Pharmacist</div>
+      </div>
+    </header>
+    <nav class="sidebar-links">
+      <a href="/admin/dashboard">Admin Dashboard</a>
+      <a href="/doctor/dashboard">Doctor Dashboard</a>
+      <a href="/receptionist/dashboard">Receptionist Dashboard</a>
+      <a href="/lab/dashboard">Lab Dashboard</a>
+      <a href="/pharmacy/dashboard">Pharmacy Dashboard</a>
+      <a href="/billing/dashboard">Billing Dashboard</a>
+    </nav>
+
+    <div class="section-title">Switch Role</div>
+    <div class="role-list">
+      <a href="/account/login?role=admin">Admin (Login)</a>
+      <a href="/account/login?role=doctor">Doctor (Login)</a>
+      <a href="/account/login?role=receptionist">Receptionist (Login)</a>
+      <a href="/account/login?role=lab">Lab (Login)</a>
+      <a href="/account/login?role=pharmacist">Pharmacist (Login)</a>
+      <a href="/account/login?role=billing">Billing (Login)</a>
+    </div>
+
+    <a class="signout" href="/account/logout">Sign out</a>
+  </div>
+  <div class="overlay"></div>
+  <div class="container main-area">
+    <nav class="nav">
+      <a href="index.html">Profiles</a>
+      <a class="active">Pharmacist</a>
+    </nav>
+
+    <div class="profile-grid">
+      <aside class="card">
+        <div class="profile-header">
+          <div class="avatar">P</div>
+          <div class="meta">
+            <h2>Naomi Reyes</h2>
+            <div class="muted">Pharmacist</div>
+            <div class="small" style="margin-top:6px">naomi.reyes@cogmedi.local</div>
+          </div>
+        </div>
+
+        <div class="info-list">
+          <div class="info-item"><div class="small">Counter</div><div class="muted">B2</div></div>
+          <div class="info-item"><div class="small">Low Stock</div><div class="muted">3 items</div></div>
+          <div class="info-item"><div class="small">Pending Dispenses</div><div class="muted">6</div></div>
+        </div>
+
+        <div style="margin-top:12px"><a class="edit-btn" href="#">Inventory</a></div>
+      </aside>
+
+      <main>
+        <div class="card">
+          <div class="section-title">Dispense Queue</div>
+          <div class="timeline">
+            <div class="entry"><div class="small">RX-2001</div><div>Amoxicillin - P000102 - Qty:14</div></div>
+            <div class="entry"><div class="small">RX-2002</div><div>Atorvastatin - P000115 - Qty:30</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <div class="section-title">Inventory Snapshot</div>
+          <div class="stats">
+            <div class="stat"><div class="small">Total SKUs</div><div style="font-weight:700">320</div></div>
+            <div class="stat"><div class="small">Out of Stock</div><div style="font-weight:700">12</div></div>
+            <div class="stat"><div class="small">Reorder</div><div style="font-weight:700">8</div></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  <script src="/profiles/role-panel.js"></script>
+  </div>
+</body>
+</html>

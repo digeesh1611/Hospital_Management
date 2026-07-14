@@ -1,10 +1,12 @@
 using System;
+using System.ComponentModel.DataAnnotations;
 
 namespace CogMediHospitalManagementSystem.Models
 {
     public class EhrRecord
     {
-        public string EhrId { get; set; } = string.Empty;
+        [Key]
+        public string EhrId { get; set; } = Guid.NewGuid().ToString();
         public string PatientId { get; set; } = string.Empty;
         public string Diagnosis { get; set; } = string.Empty;
         public string DoctorNotes { get; set; } = string.Empty;

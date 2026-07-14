@@ -123,6 +123,16 @@
     color: #fca5a5;
 }
 
+/* Role switcher styles */
+.sidebar-role-switch{padding:12px 10px;border-top:1px solid rgba(255,255,255,0.02)}
+.role-switch summary{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:8px;cursor:pointer;color:#cbd5e1;list-style:none}
+.role-switch summary:hover{background-color:rgba(255,255,255,0.03);color:white}
+.role-switch[open] summary{background-color:var(--primary);color:white}
+.role-list{display:flex;flex-direction:column;margin-top:8px;gap:6px;padding-left:6px}
+.role-list a{padding:8px 10px;border-radius:6px;text-decoration:none;color:#cbd5e1;background:transparent;font-size:13px}
+.role-list a:hover{background:rgba(255,255,255,0.04);color:white}
+
+
 /* ==========================================
    COLLAPSED SIDEBAR TRANSITION STYLING
    ========================================== */

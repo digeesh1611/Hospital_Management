@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Receptionist Profile - CogMedi</title>
+  <link rel="stylesheet" href="/profiles/profile.css">
+</head>
+<body>
+  <input type="checkbox" id="roleCheckbox">
+  <label for="roleCheckbox" class="role-toggle">Role</label>
+  <div class="role-panel">
+    <header>
+      <div class="avatar">R</div>
+      <div>
+        <div style="font-weight:700">Rina Patel</div>
+        <div class="small muted">Front Desk</div>
+      </div>
+    </header>
+    <nav class="sidebar-links">
+      <a href="/admin/dashboard">Admin Dashboard</a>
+      <a href="/doctor/dashboard">Doctor Dashboard</a>
+      <a href="/receptionist/dashboard">Receptionist Dashboard</a>
+      <a href="/lab/dashboard">Lab Dashboard</a>
+      <a href="/pharmacy/dashboard">Pharmacy Dashboard</a>
+      <a href="/billing/dashboard">Billing Dashboard</a>
+    </nav>
+
+    <div class="section-title">Switch Role</div>
+    <div class="role-list">
+      <a href="/account/login?role=admin">Admin (Login)</a>
+      <a href="/account/login?role=doctor">Doctor (Login)</a>
+      <a href="/account/login?role=receptionist">Receptionist (Login)</a>
+      <a href="/account/login?role=lab">Lab (Login)</a>
+      <a href="/account/login?role=pharmacist">Pharmacist (Login)</a>
+      <a href="/account/login?role=billing">Billing (Login)</a>
+    </div>
+
+    <a class="signout" href="/account/logout">Sign out</a>
+  </div>
+  <div class="overlay"></div>
+  <div class="container main-area">
+    <nav class="nav">
+      <a href="index.html">Profiles</a>
+      <a class="active">Receptionist</a>
+    </nav>
+
+    <div class="profile-grid">
+      <aside class="card">
+        <div class="profile-header">
+          <div class="avatar">R</div>
+          <div class="meta">
+            <h2>Rina Patel</h2>
+            <div class="muted">Front Desk</div>
+            <div class="small" style="margin-top:6px">rina.patel@cogmedi.local</div>
+          </div>
+        </div>
+
+        <div class="info-list">
+          <div class="info-item"><div class="small">Desk</div><div class="muted">Main Reception</div></div>
+          <div class="info-item"><div class="small">Today Registered</div><div class="muted">12</div></div>
+          <div class="info-item"><div class="small">Open Queue</div><div class="muted">4</div></div>
+        </div>
+
+        <div style="margin-top:12px"><a class="edit-btn" href="#">New Admission</a></div>
+      </aside>
+
+      <main>
+        <div class="card">
+          <div class="section-title">Quick Admission</div>
+          <div class="small">This form is a placeholder. In-app this would be a multi-step admission form with validation and address lookup.</div>
+          <div style="margin-top:10px" class="info-list">
+            <div class="info-item"><div class="small">Patient ID</div><div class="muted">Auto-generated</div></div>
+            <div class="info-item"><div class="small">Demographics</div><div class="muted">Name, DOB, Contact</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <div class="section-title">Today's Queue</div>
+          <div class="timeline">
+            <div class="entry"><div class="small">09:12</div><div>Walk-in: P000110 - fever</div></div>
+            <div class="entry"><div class="small">09:40</div><div>Appointment: P000111 - follow-up</div></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  <script src="/profiles/role-panel.js"></script>
+  </div>
+</body>
+</html>

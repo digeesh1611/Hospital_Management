@@ -13,6 +13,20 @@
     color: #1e293b;
     overflow-x: hidden;
 }
+.banner-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+.banner-image {
+    max-width: 520px;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+    background: linear-gradient(180deg, #ffffff, #f8fafc);
+}
 
 /* NEW: Top Announcement Alert Banner */
 .top-announcement-banner {
@@ -69,18 +83,24 @@
     transition: all 0.3s ease;
 }
 .header-container {
-    max-width: 1240px;
-    margin: 0 auto;
+    /* Make header span the full page width so logo can sit at the left corner
+       while keeping internal content padded from the page edges. */
+    max-width: none;
+    width: calc(100% - 80px);
+    margin: 0;
     height: 80px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 24px;
+    padding: 0 40px;
 }
 .logo-area {
     display: flex;
     align-items: center;
     gap: 12px;
+    /* Ensure logo hugs the left edge of the header container */
+    margin-left: 0;
+    padding-left: 0;
 }
 .logo-area .brand-icon {
     color: #0284c7;
@@ -106,7 +126,10 @@
 .public-nav {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 36px; /* a bit more breathing room between nav items */
+}
+.public-nav a {
+    padding: 8px 6px; /* small hit area so items are visually separated */
 }
 .public-nav a {
     color: #475569;
@@ -141,12 +164,15 @@
     position: relative;
     background: radial-gradient(circle at 80% 20%, rgba(224, 242, 254, 0.6) 0%, rgba(248, 250, 252, 1) 70%),
                 radial-gradient(circle at 10% 80%, rgba(240, 253, 250, 0.5) 0%, rgba(248, 250, 252, 1) 70%);
-    padding: 120px 24px 80px 24px;
+    /* make hero full-bleed with matching horizontal padding so it appears closer to the left edge */
+    padding: 120px 40px 80px 40px;
     overflow: hidden;
 }
 .hero-container {
-    max-width: 1240px;
-    margin: 0 auto;
+    /* allow the hero to expand wider so the left column sits closer to the page edge */
+    max-width: none;
+    width: calc(100% - 80px);
+    margin: 0;
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
     align-items: center;

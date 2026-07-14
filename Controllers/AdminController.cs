@@ -1,105 +1,43 @@
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using CogMediHospitalManagementSystem.Services;
-using CogMediHospitalManagementSystem.ViewModels;
+using CogMediHospitalManagementSystem.Models;
 
 namespace CogMediHospitalManagementSystem.Controllers
 {
-    [Authorize(Roles = "admin")]
-    public class AdminController : Controller
+    [ApiController]
+    [Route("api/admin")]
+    public class AdminController : ControllerBase
     {
-        private readonly HospitalService _hospitalService;
+        private readonly HospitalService _svc;
+        public AdminController(HospitalService svc) => _svc = svc;
 
-        public AdminController(HospitalService hospitalService)
+        [HttpGet("staff")]
+        public IActionResult GetStaff() => Ok(_svc.GetUsers());
+
+        [HttpPost("staff")]
+        public IActionResult CreateOrUpdateStaff([FromBody] StaffRequest req)
         {
-            _hospitalService = hospitalService;
+            if (req == null || string.IsNullOrWhiteSpace(req.Username)) return BadRequest();
+            _svc.AssignStaff(req.FullName ?? req.Username, req.Username, req.Role ?? "staff");
+            return Ok();
         }
 
-        [Route("admin/dashboard")]
-        public IActionResult Dashboard()
+        [HttpGet("dashboard")]
+        public IActionResult GetDashboard()
         {
-            var patients = _hospitalService.GetPatients();
-            var admissions = _hospitalService.GetAdmissions();
-            var billing = _hospitalService.GetBillingRecords();
-            var labOrders = _hospitalService.GetLabOrders();
-            var treatments = _hospitalService.GetTreatments();
+            var users = _svc.GetUsers();
+            var patients = _svc.GetPatients();
 
-            var viewModel = new DashboardViewModel
+            var dash = new AdminDashboard
             {
+                TotalStaff = users.Count,
                 TotalPatients = patients.Count,
-                AdmittedPatients = patients.Count(p => p.Status == "ADMITTED"),
-                RegisteredPatients = patients.Count(p => p.Status == "REGISTERED"),
-                DischargedPatients = patients.Count(p => p.Status == "DISCHARGED"),
-                TotalRevenue = billing.Where(b => b.Status == "PAID").Sum(b => b.TotalAmount),
-                PendingLabOrders = labOrders.Count(l => l.Status == "ORDERED" || l.Status == "IN_PROGRESS"),
-                CompletedLabOrders = labOrders.Count(l => l.Status == "COMPLETED"),
-                ActiveTreatments = treatments.Count,
-                
-                RecentAdmissions = patients.OrderByDescending(p => p.CreatedDate).Take(5).ToList(),
-                RecentActivities = new List<string>
-                {
-                    "System Admin updated staff credentials.",
-                    "Receptionist registered new patient: Sunitha Rao.",
-                    "Dr. Harsha Vardhan updated EHR for Patient Priya Patel.",
-                    "Lab CBC Test ordered for Patient Rajesh Kumar.",
-                    "Pharmacist dispensed Amoxicillin for Patient Amit Sharma.",
-                    "Billing Officer collected ₹3,050 from Patient Amit Sharma.",
-                    "Patient Amit Sharma discharged successfully."
-                },
-                RoleName = "System Administrator",
-                UserDisplayName = User.FindFirst(System.Security.Claims.ClaimTypes.GivenName)?.Value ?? "Admin"
+                ActiveDepartments = 0 // simple placeholder
             };
 
-            // Pass the current staff directory to the view
-            ViewBag.StaffList = _hospitalService.GetUsers();
-
-            return View(viewModel);
-        }
-
-        [HttpPost]
-        [Route("admin/assign-staff")]
-        public IActionResult AssignStaff(string fullName, string username, string role)
-        {
-            if (!string.IsNullOrEmpty(fullName) && !string.IsNullOrEmpty(username) && !string.IsNullOrEmpty(role))
-            {
-                _hospitalService.AssignStaff(fullName, username, role.ToLower());
-                TempData["SuccessMessage"] = $"Staff member '{fullName}' assigned to '{role}' successfully!";
-            }
-            else
-            {
-                TempData["ErrorMessage"] = "All fields are required to assign a staff member.";
-            }
-            return RedirectToAction("Dashboard");
-        }
-
-        [Route("admin/admission")]
-        public IActionResult Admission()
-        {
-            return View();
-        }
-
-        [Route("admin/ehr")]
-        public IActionResult Ehr()
-        {
-            return View();
-        }
-
-        [Route("admin/treatment")]
-        public IActionResult Treatment()
-        {
-            return View();
-        }
-
-        [Route("admin/pharmacy")]
-        public IActionResult Pharmacy()
-        {
-            return View();
-        }
-
-        [Route("admin/billing")]
-        public IActionResult Billing()
-        {
-            return View();
+            return Ok(dash);
         }
     }
+
+    public record StaffRequest(string Username, string? FullName, string? Role);
 }

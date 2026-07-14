@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Profile - CogMedi</title>
+  <link rel="stylesheet" href="/profiles/profile.css">
+</head>
+<body>
+  <input type="checkbox" id="roleCheckbox">
+  <label for="roleCheckbox" class="role-toggle">Role</label>
+  <div class="role-panel">
+    <header>
+      <div class="avatar">A</div>
+      <div>
+        <div style="font-weight:700">Alex Morgan</div>
+        <div class="small muted">Administrator</div>
+      </div>
+    </header>
+    <nav class="sidebar-links">
+      <a href="/admin/dashboard">Admin Dashboard</a>
+      <a href="/doctor/dashboard">Doctor Dashboard</a>
+      <a href="/receptionist/dashboard">Receptionist Dashboard</a>
+      <a href="/lab/dashboard">Lab Dashboard</a>
+      <a href="/pharmacy/dashboard">Pharmacy Dashboard</a>
+      <a href="/billing/dashboard">Billing Dashboard</a>
+    </nav>
+
+    <div class="section-title">Switch Role</div>
+    <div class="role-list">
+      <a href="/account/login?role=admin">Admin (Login)</a>
+      <a href="/account/login?role=doctor">Doctor (Login)</a>
+      <a href="/account/login?role=receptionist">Receptionist (Login)</a>
+      <a href="/account/login?role=lab">Lab (Login)</a>
+      <a href="/account/login?role=pharmacist">Pharmacist (Login)</a>
+      <a href="/account/login?role=billing">Billing (Login)</a>
+    </div>
+
+    <a class="signout" href="/account/logout">Sign out</a>
+  </div>
+  <div class="overlay"></div>
+  <div class="container main-area">
+    <nav class="nav">
+      <a href="index.html">Profiles</a>
+      <a class="active">Admin</a>
+    </nav>
+
+    <div class="profile-grid">
+      <aside class="card">
+        <div class="profile-header">
+          <div class="avatar">A</div>
+          <div class="meta">
+            <h2>Alex Morgan</h2>
+            <div class="muted">Administrator</div>
+            <div class="small" style="margin-top:6px">alex.morgan@cogmedi.local</div>
+          </div>
+        </div>
+
+        <div class="info-list">
+          <div class="info-item"><div class="small">Last login</div><div class="muted">2026-06-20 09:12</div></div>
+          <div class="info-item"><div class="small">Access Level</div><div class="muted">Super Admin</div></div>
+          <div class="info-item"><div class="small">Managed Units</div><div class="muted">3 Clinics</div></div>
+        </div>
+
+        <div style="margin-top:12px"><a class="edit-btn" href="#">Edit Profile</a></div>
+      </aside>
+
+      <main>
+        <div class="card">
+          <div class="section-title">Quick Actions</div>
+          <div class="actions small">
+            <a class="edit-btn" href="#">User Management</a>
+            <a class="edit-btn" href="#">System Settings</a>
+            <a class="edit-btn" href="#">Export Reports</a>
+          </div>
+          <div style="margin-top:14px" class="stats">
+            <div class="stat"><div class="small">Active Users</div><div style="font-weight:700">128</div></div>
+            <div class="stat"><div class="small">Open Tickets</div><div style="font-weight:700">7</div></div>
+            <div class="stat"><div class="small">Pending Migrations</div><div style="font-weight:700">1</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <div class="section-title">Recent Activity</div>
+          <div class="timeline">
+            <div class="entry"><div class="small">2026-06-20</div><div>Enabled two-factor auth for Reception team.</div></div>
+            <div class="entry"><div class="small">2026-06-18</div><div>Deployed patch: billing rounding fixes.</div></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  <script src="/profiles/role-panel.js"></script>
+  </div>
+</body>
+</html>

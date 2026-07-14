@@ -33,4 +33,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (isCollapsed) {
         container.classList.add('sidebar-collapsed');
     }
+
+    // Auto-close role details when a role link is clicked
+    const roleLinks = document.querySelectorAll('.role-list a');
+    roleLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            const details = link.closest('details');
+            if (details) details.open = false;
+        });
+    });
 });

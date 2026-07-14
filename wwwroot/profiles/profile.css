@@ -1,0 +1,59 @@
+/* Shared profile styles for all role pages */
+:root{
+  --bg:#f6f8fa;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent:#0ea5a4;
+  --shadow: 0 6px 18px rgba(15,23,42,0.08);
+  --radius:12px;
+  --maxwidth:980px;
+}
+*{box-sizing:border-box}
+body{font-family:Inter,Segoe UI,Helvetica,Arial; margin:0; background:var(--bg); color:#111827}
+.container{max-width:var(--maxwidth); margin:32px auto; padding:20px}
+.app-shell{display:flex;gap:20px}
+.sidebar{width:220px;flex:0 0 220px}
+.main-area{flex:1}
+.nav{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+.nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--muted);background:transparent}
+.nav a.active{background:#e6fffb;color:#064e3b;border:1px solid #bdebf0}
+.profile-grid{display:grid;grid-template-columns:320px 1fr;gap:20px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.avatar{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#06b6d4,#3b82f6);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:28px}
+.profile-header{display:flex;gap:16px;align-items:center}
+.meta{display:flex;flex-direction:column}
+.meta h2{margin:0;font-size:20px}
+.muted{color:var(--muted);font-size:13px}
+.info-list{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.info-item{display:flex;justify-content:space-between;align-items:center;padding:8px;border-radius:8px;background:#f8fafc}
+.stats{display:flex;gap:12px;margin-top:12px}
+.stat{flex:1;background:#f8fafc;padding:12px;border-radius:10px;text-align:center}
+.edit-btn{display:inline-block;padding:8px 12px;background:var(--accent);color:#fff;border-radius:8px;text-decoration:none}
+.section-title{font-weight:600;margin-bottom:8px}
+.timeline{display:flex;flex-direction:column;gap:10px}
+.timeline .entry{padding:10px;border-radius:8px;background:#fff;border:1px solid #eef2f7}
+.small{font-size:13px;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+/* Responsive */
+@media (max-width:820px){
+  .profile-grid{grid-template-columns:1fr;}
+  .avatar{width:72px;height:72px;font-size:22px}
+}
+
+/* Role panel / sidebar styles */
+.role-panel{position:fixed;left:0;top:0;bottom:0;width:260px;background:var(--card);box-shadow:0 10px 30px rgba(2,6,23,0.12);transform:translateX(-100%);transition:transform .32s cubic-bezier(.2,.9,.3,1);z-index:1200;padding:18px;display:flex;flex-direction:column}
+.role-panel header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.role-toggle{position:fixed;left:12px;top:12px;z-index:1300;background:var(--accent);color:#fff;border-radius:999px;padding:10px 14px;font-weight:600;text-decoration:none;cursor:pointer}
+.role-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.role-list a{padding:10px;border-radius:8px;text-decoration:none;color:#064e3b;background:#e6fffb}
+.sidebar-links{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.sidebar-links a{display:block;padding:10px;border-radius:8px;text-decoration:none;color:var(--muted);background:transparent}
+.signout{margin-top:auto;padding:8px 10px;border-radius:8px;background:#fee2e2;color:#b91c1c;text-decoration:none;text-align:center}
+
+/* Checkbox hack */
+#roleCheckbox{display:none}
+#roleCheckbox:checked ~ .role-panel{transform:translateX(0)}
+
+/* When role panel is open, slightly dim the page */
+#roleCheckbox:checked ~ .overlay{content:"";position:fixed;inset:0;background:rgba(2,6,23,0.28);z-index:1100}
+

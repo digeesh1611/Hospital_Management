@@ -6,16 +6,15 @@ namespace CogMediHospitalManagementSystem.ViewModels
     public class DashboardViewModel
     {
         // General Metrics
+        public decimal TotalRevenue { get; set; }
         public int TotalPatients { get; set; }
         public int AdmittedPatients { get; set; }
         public int RegisteredPatients { get; set; }
         public int DischargedPatients { get; set; }
-        public decimal TotalRevenue { get; set; }
         public int PendingLabOrders { get; set; }
         public int CompletedLabOrders { get; set; }
         public int ActiveTreatments { get; set; }
         public int ActiveCases { get; set; }
-        
         // Lists
         public List<Patient> RecentAdmissions { get; set; } = new();
         public List<string> RecentActivities { get; set; } = new();

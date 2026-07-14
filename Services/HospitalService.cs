@@ -1,19 +1,22 @@
+using CogMediHospitalManagementSystem.Models;
+using CogMediHospitalManagementSystem.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using CogMediHospitalManagementSystem.Models;
+
 
 namespace CogMediHospitalManagementSystem.Services
 {
     public class HospitalService
     {
+        private readonly AppDbContext _db;
         private readonly List<User> _users = new();
         private readonly List<Patient> _patients = new();
-        private readonly List<Admission> _admissions = new();
         private readonly List<EhrRecord> _ehrRecords = new();
         private readonly List<LabOrder> _labOrders = new();
         private readonly List<TreatmentPlan> _treatmentPlans = new();
         private readonly List<PharmacyRecord> _pharmacyRecords = new();
+        private readonly List<Appointment> _appointments = new();
         private readonly List<BillingRecord> _billingRecords = new();
         private readonly List<DischargeRecord> _dischargeRecords = new();
         
@@ -22,8 +25,9 @@ namespace CogMediHospitalManagementSystem.Services
 
         private readonly object _lock = new();
 
-        public HospitalService()
+        public HospitalService(AppDbContext db)
         {
+            _db = db;
             SeedData();
         }
 
@@ -47,10 +51,19 @@ namespace CogMediHospitalManagementSystem.Services
 
                 _patients.AddRange(new[] { p1, p2, p3, p4 });
 
-                // 3. Seed Admissions
-                _admissions.Add(new Admission { AdmissionId = "ADM001", PatientId = "P000101", AdmissionDate = DateTime.Now.AddDays(-5), DischargeDate = DateTime.Now.AddDays(-1), Ward = "General Ward", BedNumber = "G-12", Status = "DISCHARGED" });
-                _admissions.Add(new Admission { AdmissionId = "ADM002", PatientId = "P000102", AdmissionDate = DateTime.Now.AddDays(-2), Ward = "ICU", BedNumber = "ICU-03", Status = "ADMITTED" });
-                _admissions.Add(new Admission { AdmissionId = "ADM003", PatientId = "P000103", AdmissionDate = DateTime.Now.AddDays(-1), Ward = "General Ward", BedNumber = "G-15", Status = "ADMITTED" });
+                // 3. Seed Admissions (persist to database if empty)
+                var seedAdmissions = new List<Admission>
+                {
+                    new Admission { AdmissionId = "ADM001", PatientId = "P000101", AdmissionDate = DateTime.Now.AddDays(-5), DischargeDate = DateTime.Now.AddDays(-1), Ward = "General Ward", BedNumber = "G-12", Status = "DISCHARGED" },
+                    new Admission { AdmissionId = "ADM002", PatientId = "P000102", AdmissionDate = DateTime.Now.AddDays(-2), Ward = "ICU", BedNumber = "ICU-03", Status = "ADMITTED" },
+                    new Admission { AdmissionId = "ADM003", PatientId = "P000103", AdmissionDate = DateTime.Now.AddDays(-1), Ward = "General Ward", BedNumber = "G-15", Status = "ADMITTED" }
+                };
+
+                if (!_db.Admissions.Any())
+                {
+                    _db.Admissions.AddRange(seedAdmissions);
+                    _db.SaveChanges();
+                }
 
                 // 4. Seed EHR Records
                 _ehrRecords.Add(new EhrRecord { EhrId = "EHR001", PatientId = "P000101", Diagnosis = "Acute Appendicitis", DoctorNotes = "Patient complained of severe lower abdominal pain. Recommended appendectomy.", VisitDate = DateTime.Now.AddDays(-5), DoctorName = "Dr. Harsha Vardhan" });
@@ -78,6 +91,9 @@ namespace CogMediHospitalManagementSystem.Services
                 // 9. Seed Discharge Records
                 _dischargeRecords.Add(new DischargeRecord { DischargeRecordId = "DIS001", PatientId = "P000101", AdmissionDate = DateTime.Now.AddDays(-5), DischargeDate = DateTime.Now.AddDays(-1), Remarks = "Recovered fully.", Summary = "Successful laparoscopic appendectomy. Post-op recovery uneventful. Vitals stable. Advised rest for 1 week." });
 
+                // 11. Seed Appointments
+                _appointments.Add(new Appointment { AppointmentId = "APT001", PatientId = "P000104", PatientName = "Sunitha Rao", AppointmentDateTime = DateTime.Now.AddHours(2), Department = "General", DoctorId = "doctor", Status = AppointmentStatus.Scheduled });
+
                 // 10. Seed Medicine Stocks
                 MedicineStock["Amoxicillin 500mg"] = 120;
                 MedicineStock["Paracetamol 650mg"] = 350;
@@ -85,6 +101,23 @@ namespace CogMediHospitalManagementSystem.Services
                 MedicineStock["Pantoprazole 40mg"] = 200;
                 MedicineStock["Metformin 500mg"] = 500;
                 MedicineStock["Atorvastatin 10mg"] = 150;
+            }
+        }
+
+        // --- APPOINTMENTS ---
+        public List<Appointment> GetAppointments()
+        {
+            lock (_lock) return _appointments.ToList();
+        }
+
+        public Appointment CreateAppointment(Appointment appt)
+        {
+            lock (_lock)
+            {
+                appt.AppointmentId = $"APT00{_appointments.Count + 1}";
+                appt.CreatedAt = DateTime.Now;
+                _appointments.Add(appt);
+                return appt;
             }
         }
 
@@ -178,7 +211,12 @@ namespace CogMediHospitalManagementSystem.Services
         // --- ADMISSIONS ---
         public List<Admission> GetAdmissions()
         {
-            lock (_lock) return _admissions.ToList();
+            lock (_lock) return _db.Admissions.ToList();
+        }
+
+        public Admission? GetAdmission(string admissionId)
+        {
+            lock (_lock) return _db.Admissions.FirstOrDefault(a => a.AdmissionId == admissionId);
         }
 
         public Admission AdmitPatient(string patientId, string ward, string bedNumber)
@@ -191,16 +229,21 @@ namespace CogMediHospitalManagementSystem.Services
                     patient.Status = "ADMITTED";
                 }
 
+                // Generate a new AdmissionId based on current DB count (simple scheme)
+                var count = _db.Admissions.Count();
                 var admission = new Admission
                 {
-                    AdmissionId = $"ADM00{_admissions.Count + 1}",
+                    AdmissionId = $"ADM{count + 1:D3}",
                     PatientId = patientId,
                     AdmissionDate = DateTime.Now,
                     Ward = ward,
                     BedNumber = bedNumber,
                     Status = "ADMITTED"
                 };
-                _admissions.Add(admission);
+
+                _db.Admissions.Add(admission);
+                _db.SaveChanges();
+
                 return admission;
             }
         }
@@ -404,11 +447,12 @@ namespace CogMediHospitalManagementSystem.Services
                 }
 
                 // 2. Update Admission details
-                var admission = _admissions.FirstOrDefault(a => a.PatientId == patientId && a.Status == "ADMITTED");
+                var admission = _db.Admissions.FirstOrDefault(a => a.PatientId == patientId && a.Status == "ADMITTED");
                 if (admission != null)
                 {
                     admission.Status = "DISCHARGED";
                     admission.DischargeDate = DateTime.Now;
+                    _db.SaveChanges();
                 }
 
                 // 3. Update Billing Record (Merged RBAC state)
